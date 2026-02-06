@@ -724,7 +724,7 @@ telegramBot.callbackQuery("sync_direction", async (ctx) => {
     );
 });
 
-// Добавьте обработчики для выбора направления
+// Обработчики для выбора направления
 telegramBot.callbackQuery("set_sync_both", async (ctx) => {
     await ctx.answerCallbackQuery({ text: "✅ Установлено: двусторонняя" });
     await safeEditMessageText(
