@@ -1,0 +1,47 @@
+{
+  "name": "gif-bot",
+  "version": "1.0.0",
+  "description": "Telegram/Discord bot for managing GIF collections",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:studio": "prisma studio",
+    "db": "tsx src/scripts/db-cli.ts",
+    "db:clear": "npm run db clear",
+    "db:stats": "npm run db stats",
+    "db:cleanup": "npm run db cleanup",
+    "db:list-users": "npm run db list-users",
+    "db:list-links": "npm run db list-links"
+  },
+  "keywords": [
+    "telegram",
+    "discord",
+    "bot",
+    "gif"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@ffprobe-installer/ffprobe": "^2.1.2",
+    "@prisma/adapter-better-sqlite3": "^7.3.0",
+    "@prisma/client": "^7.3.0",
+    "axios": "^1.13.4",
+    "cheerio": "^1.2.0",
+    "discord.js": "^14.14.1",
+    "dotenv": "^16.4.5",
+    "fluent-ffmpeg": "^2.1.3",
+    "grammy": "^1.21.1",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/fluent-ffmpeg": "^2.1.28",
+    "@types/node": "^20.11.0",
+    "prisma": "^7.3.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3"
+  }
+}

@@ -1,0 +1,45 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["relationJoins"]
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum SyncDirection {
+  telegram_to_discord
+  discord_to_telegram
+  both
+}
+
+model User {
+  id         String  @id @default(cuid())
+  telegramId String? @unique
+  discordId  String? @unique
+  username   String?
+
+  accountLinks AccountLink[]
+
+  createdAt DateTime @default(now())
+}
+
+model AccountLink {
+  id               String        @id @default(cuid())
+  userId           String
+  telegramChatId   String?
+  discordChannelId String?
+  syncDirection    SyncDirection @default(both)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model TempAuth {
+  id         String   @id @default(cuid())
+  telegramId String?
+  discordId  String?
+  code       String   @unique
+  createdAt  DateTime @default(now())
+}
